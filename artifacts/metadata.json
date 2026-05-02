@@ -1,0 +1,54 @@
+{
+  "model_name": "RandomForestClassifier",
+  "model_version": "rf_v1",
+  "features": [
+    "age",
+    "systolic_bp",
+    "diastolic_bp",
+    "blood_sugar",
+    "body_temp",
+    "bmi",
+    "previous_complications",
+    "preexisting_diabetes",
+    "gestational_diabetes",
+    "mental_health_issue",
+    "heart_rate"
+  ],
+  "label_mapping": {
+    "0": "low",
+    "1": "high"
+  },
+  "metrics": {
+    "test_accuracy": 0.991597,
+    "test_auc": 0.999558,
+    "cv_mean_accuracy": 0.984199,
+    "cv_std_accuracy": 0.004695
+  },
+  "classification_report": {
+    "low": {
+      "precision": 0.993006993006993,
+      "recall": 0.993006993006993,
+      "f1-score": 0.993006993006993,
+      "support": 143.0
+    },
+    "high": {
+      "precision": 0.9894736842105263,
+      "recall": 0.9894736842105263,
+      "f1-score": 0.9894736842105263,
+      "support": 95.0
+    },
+    "accuracy": 0.9915966386554622,
+    "macro avg": {
+      "precision": 0.9912403386087596,
+      "recall": 0.9912403386087596,
+      "f1-score": 0.9912403386087596,
+      "support": 238.0
+    },
+    "weighted avg": {
+      "precision": 0.9915966386554622,
+      "recall": 0.9915966386554622,
+      "f1-score": 0.9915966386554622,
+      "support": 238.0
+    }
+  }
+}

@@ -1,0 +1,289 @@
+version: rules_v3_id_localized
+
+activities:
+  - code: walking
+    name: Jalan Santai
+    category: cardio
+
+  - code: morning_walk
+    name: Jalan Pagi
+    category: cardio
+
+  - code: evening_walk
+    name: Jalan Sore
+    category: cardio
+
+  - code: brisk_walking
+    name: Jalan Cepat
+    category: cardio
+
+  - code: treadmill_walking
+    name: Jalan di Treadmill
+    category: cardio
+
+  - code: marching_in_place
+    name: Jalan di Tempat
+    category: cardio
+
+  - code: prenatal_exercise
+    name: Senam Hamil
+    category: prenatal
+
+  - code: prenatal_yoga
+    name: Yoga Hamil
+    category: flexibility
+
+  - code: chair_yoga
+    name: Yoga Duduk
+    category: flexibility
+
+  - code: prenatal_pilates
+    name: Pilates Hamil
+    category: core
+
+  - code: stretching
+    name: Peregangan
+    category: flexibility
+
+  - code: back_stretch_routine
+    name: Peregangan Punggung
+    category: flexibility
+
+  - code: leg_stretch_routine
+    name: Peregangan Kaki
+    category: flexibility
+
+  - code: breathing_exercises
+    name: Latihan Pernapasan
+    category: breathing
+
+  - code: kegel
+    name: Senam Kegel
+    category: pelvic_floor
+
+  - code: pelvic_tilt
+    name: Latihan Panggul
+    category: mobility
+
+  - code: cat_cow_modified
+    name: Gerakan Cat-Cow
+    category: mobility
+
+  - code: bird_dog_modified
+    name: Gerakan Bird Dog
+    category: mobility
+
+  - code: mobility_flow
+    name: Latihan Mobilitas
+    category: mobility
+
+  - code: light_home_aerobics
+    name: Senam Ringan di Rumah
+    category: cardio
+
+  - code: low_impact_aerobics
+    name: Senam Low Impact
+    category: cardio
+
+  - code: low_impact_zumba
+    name: Zumba Ringan
+    category: cardio
+
+  - code: light_dance
+    name: Tari Ringan
+    category: cardio
+
+  - code: stationary_cycling
+    name: Sepeda Statis
+    category: cardio
+
+  - code: casual_cycling
+    name: Bersepeda Santai
+    category: cardio
+
+  - code: swimming
+    name: Berenang
+    category: aquatic
+
+  - code: water_aerobics
+    name: Senam Air
+    category: aquatic
+
+  - code: aqua_walking
+    name: Jalan di Air
+    category: aquatic
+
+  - code: side_leg_raise
+    name: Angkat Kaki Samping
+    category: strength
+
+  - code: wall_pushups
+    name: Push-Up Dinding
+    category: strength
+
+  - code: seated_upper_body
+    name: Latihan Tubuh Bagian Atas Duduk
+    category: strength
+
+  - code: resistance_band_light
+    name: Latihan Resistance Band Ringan
+    category: strength
+
+  - code: supported_squats
+    name: Squat dengan Bantuan
+    category: strength
+
+  - code: sit_to_stand_slow
+    name: Duduk Berdiri Perlahan
+    category: strength
+
+  - code: light_stair_climbing
+    name: Naik Turun Tangga Ringan
+    category: cardio
+
+  - code: light_household_activity
+    name: Aktivitas Rumah Tangga Ringan
+    category: lifestyle
+
+  - code: light_gardening
+    name: Berkebun Ringan
+    category: lifestyle
+
+  - code: light_morning_exercise
+    name: Senam Pagi Ringan
+    category: lifestyle
+
+  - code: casual_badminton
+    name: Badminton Santai
+    category: sport
+
+  - code: jogging
+    name: Jogging
+    category: cardio
+
+  - code: running
+    name: Lari
+    category: cardio
+
+  - code: jump_rope
+    name: Lompat Tali
+    category: cardio
+
+  - code: futsal
+    name: Futsal
+    category: sport
+
+  - code: basketball
+    name: Basket
+    category: sport
+
+  - code: volleyball
+    name: Voli
+    category: sport
+
+  - code: soccer
+    name: Sepak Bola
+    category: sport
+
+  - code: competitive_badminton
+    name: Badminton Kompetitif
+    category: sport
+
+  - code: martial_arts
+    name: Bela Diri
+    category: sport
+
+  - code: contact_sports
+    name: Olahraga Kontak
+    category: sport
+
+  - code: heavy_weightlifting
+    name: Angkat Beban Berat
+    category: strength
+
+rules:
+  high_risk:
+    highly_recommended:
+      - breathing_exercises
+      - kegel
+      - chair_yoga
+      - stretching
+      - walking
+
+    allowed_with_caution:
+      - prenatal_exercise
+      - pelvic_tilt
+      - seated_upper_body
+      - resistance_band_light
+      - marching_in_place
+      - mobility_flow
+
+    avoid:
+      - brisk_walking
+      - stationary_cycling
+      - swimming
+      - water_aerobics
+      - aqua_walking
+      - supported_squats
+      - bird_dog_modified
+      - cat_cow_modified
+      - light_stair_climbing
+      - light_gardening
+      - casual_cycling
+      - jogging
+      - running
+      - jump_rope
+      - futsal
+      - basketball
+      - volleyball
+      - soccer
+      - competitive_badminton
+      - martial_arts
+      - contact_sports
+      - heavy_weightlifting
+
+  low_risk:
+    highly_recommended:
+      - walking
+      - morning_walk
+      - prenatal_exercise
+      - prenatal_yoga
+      - stretching
+      - kegel
+      - breathing_exercises
+      - low_impact_aerobics
+      - marching_in_place
+      - pelvic_tilt
+      - mobility_flow
+      - side_leg_raise
+      - wall_pushups
+      - seated_upper_body
+      - resistance_band_light
+      - supported_squats
+      - cat_cow_modified
+      - light_household_activity
+
+    allowed_with_caution:
+      - brisk_walking
+      - treadmill_walking
+      - swimming
+      - water_aerobics
+      - light_dance
+      - casual_cycling
+      - low_impact_zumba
+      - light_stair_climbing
+      - light_gardening
+      - casual_badminton
+
+    avoid:
+      - jogging
+      - running
+      - jump_rope
+      - futsal
+      - basketball
+      - volleyball
+      - soccer
+      - competitive_badminton
+      - martial_arts
+      - contact_sports
+      - heavy_weightlifting
