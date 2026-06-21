@@ -20,6 +20,12 @@ def health() -> dict:
 def model_info() -> dict:
     return artifact_loader.metadata
 
+@router.post("/sync-rules")
+def sync_rules() -> dict:
+    success = recommendation_service.sync_now()
+    if not success:
+        raise HTTPException(status_code=502, detail="Gagal sync rules dari backend.")
+    return {"status": "ok", "message": "Rulebook berhasil di-sync ulang."}
 
 @router.post("/predict", response_model=PredictionResponse)
 def predict(payload: PredictionRequest):

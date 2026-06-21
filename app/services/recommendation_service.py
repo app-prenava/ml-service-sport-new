@@ -1,17 +1,106 @@
+import logging
+import shutil
+import tempfile
+from pathlib import Path
+
+import httpx
 import yaml
 
 from app.config import settings
 from app.exceptions import RuleEngineError
 
+logger = logging.getLogger(__name__)
+
+RISK_LEVELS = ("highly_recommended", "allowed_with_caution", "avoid")
+
 
 class RecommendationService:
     def __init__(self) -> None:
+        if not self._sync_from_backend():
+            self._load_from_local_file()
+
+    def _load_from_local_file(self) -> None:
         with open(settings.rules_path, "r", encoding="utf-8") as f:
             self.rulebook = yaml.safe_load(f)
+        self._rebuild_lookup()
+        logger.warning(
+            "Memuat rulebook dari file lokal (sync ke backend gagal/tidak tersedia)."
+        )
 
+    def _rebuild_lookup(self) -> None:
         self.activity_lookup = {
             item["code"]: item for item in self.rulebook["activities"]
         }
+
+    def _sync_from_backend(self) -> bool:
+        if not settings.backend_sync_url:
+            logger.warning("BACKEND_SYNC_URL belum diset, skip sync ke backend.")
+            return False
+
+        try:
+            response = httpx.get(
+                settings.backend_sync_url,
+                timeout=settings.backend_sync_timeout_seconds,
+            )
+            response.raise_for_status()
+            rows = response.json()["data"]
+        except Exception as e:
+            logger.error(f"Gagal sync rules dari backend: {e}")
+            return False
+
+        new_rulebook = self._build_rulebook_from_rows(rows)
+        self._persist_to_disk(new_rulebook)
+
+        self.rulebook = new_rulebook
+        self._rebuild_lookup()
+        logger.info(f"Rulebook berhasil di-sync dari backend ({len(rows)} aktivitas).")
+        return True
+
+    @staticmethod
+    def _build_rulebook_from_rows(rows: list[dict]) -> dict:
+        activities = []
+        rules = {
+            "high_risk": {level: [] for level in RISK_LEVELS},
+            "low_risk": {level: [] for level in RISK_LEVELS},
+        }
+
+        for row in rows:
+            code = row["code"]
+
+            activities.append({
+                "code": code,
+                "name": row["name"],
+                "category": row.get("category") or "uncategorized",
+            })
+
+            risk_high = row.get("risk_level_high")
+            if risk_high in RISK_LEVELS:
+                rules["high_risk"][risk_high].append(code)
+
+            risk_low = row.get("risk_level_low")
+            if risk_low in RISK_LEVELS:
+                rules["low_risk"][risk_low].append(code)
+
+        return {"activities": activities, "rules": rules}
+
+    @staticmethod
+    def _persist_to_disk(rulebook: dict) -> None:
+        try:
+            target = Path(settings.rules_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+
+            with tempfile.NamedTemporaryFile(
+                "w", encoding="utf-8", dir=target.parent, delete=False, suffix=".tmp"
+            ) as tmp:
+                yaml.safe_dump(rulebook, tmp, allow_unicode=True, sort_keys=False)
+                tmp_path = tmp.name
+
+            shutil.move(tmp_path, target)
+        except Exception as e:
+            logger.error(f"Gagal menulis cache rules.yml ke disk: {e}")
+
+    def sync_now(self) -> bool:
+        return self._sync_from_backend()
 
     def _build_items(self, codes: list[str], level: str) -> list[dict]:
         items = []
